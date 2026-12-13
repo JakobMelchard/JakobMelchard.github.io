@@ -6,8 +6,7 @@ fetched live from the GitHub API. Each project's own docs live under
 
 ```text
 index.html ──▶ assets/repos.js ──▶ api.github.com/users/JakobMelchard/repos
-                     │
-                     └──▶ assets/keyboard-nav.js   / to filter, arrows to move
+           └──▶ assets/keyboard-nav.js   / to filter, arrows to move
 ```
 
 ## Preview
