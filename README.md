@@ -23,6 +23,12 @@ Push to `main`; GitHub Pages deploys automatically.
 
 ## Checks
 
+Run the site unit tests with Node.js. They need no npm dependencies or network access.
+
+```sh
+node --test
+```
+
 ```sh
 npm ci
 npm run check                # prettier --check . && tsc
