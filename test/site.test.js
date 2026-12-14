@@ -357,6 +357,14 @@ test('row navigation wraps in both directions with letters and arrow keys', () =
   }
 })
 
+test('moving up before any row is selected starts at the last row', () => {
+  for (const key of ['k', 'ArrowUp']) {
+    const nav = loadNav()
+    assert.equal(nav.keydown(key), true)
+    nav.expectCell(nav.rows.length - 1, 1)
+  }
+})
+
 test('column navigation clamps to the two links with letters and arrow keys', () => {
   const nav = loadNav()
   nav.keydown('j')

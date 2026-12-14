@@ -45,7 +45,7 @@ function hl(el) {
 function navRow(d) {
   const r = rows()
   if (!r.length) return
-  rowIdx = (rowIdx + d + r.length) % r.length
+  rowIdx = rowIdx < 0 && d < 0 ? r.length - 1 : (rowIdx + d + r.length) % r.length
   hl(curCell())
 }
 
