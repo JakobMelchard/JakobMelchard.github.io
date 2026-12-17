@@ -140,7 +140,7 @@ const repo = (name, overrides = {}) => ({
 })
 const cacheEntry = (at, ...repos) => JSON.stringify({ at, repos })
 
-const loadRepos = ({ cache, pages = [[]], status = 200 } = {}) => {
+const loadRepos = ({ cache, pages = [[]], status = 200, blocked = false } = {}) => {
   const dom = makeDom()
   const calls = []
   const reads = []
@@ -154,10 +154,12 @@ const loadRepos = ({ cache, pages = [[]], status = 200 } = {}) => {
       localStorage: {
         getItem(key) {
           reads.push(key)
+          if (blocked) throw new Error('storage blocked')
           return storage.get(key) ?? null
         },
         setItem(key, value) {
           writes.push(key)
+          if (blocked) throw new Error('storage blocked')
           storage.set(key, value)
         },
       },
@@ -262,6 +264,16 @@ for (const [label, cache] of [
     assert.equal(site.calls.length, 1)
   })
 }
+
+test('blocked storage is a cache miss and still renders fetched repos', async () => {
+  const site = loadRepos({ blocked: true, pages: [[repo('fetched')]] })
+
+  await site.settled
+  assert.deepEqual(site.reads, [cacheKey])
+  assert.deepEqual(site.writes, [cacheKey])
+  assert.equal(site.storage.get(cacheKey), undefined)
+  assert.deepEqual(site.names(), ['fetched'])
+})
 
 test('fetch follows a full page and stops at the next short page', async () => {
   const first = Array.from({ length: 100 }, (_, i) => repo(`repo-${String(i).padStart(3, '0')}`))
