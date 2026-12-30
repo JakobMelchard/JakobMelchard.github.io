@@ -226,6 +226,18 @@ test('repo list excludes hidden repos, sorts names and links to GitHub or Pages'
   )
 })
 
+test('repo rows render the description as text and leave missing descriptions empty', async () => {
+  const site = loadRepos({
+    pages: [[repo('described', { description: 'A repo' }), repo('undescribed')]],
+  })
+  await site.settled
+
+  assert.deepEqual(
+    site.list.children.map((row) => row.querySelector('.col-desc').textContent),
+    ['A repo', ''],
+  )
+})
+
 test('fresh cache uses the user and skip key, renders synchronously and skips fetch', async () => {
   const site = loadRepos({ cache: cacheEntry(now - ttl + 1, repo('cached')) })
 
